@@ -1,11 +1,12 @@
 from collections import Counter, deque, defaultdict
+from itertools import combinations
 
 # Read the input
 instructions = list(open("02.in").read().rstrip())
 
 waypoints = deque(list('roygbv'))
 
-def get_distance():
+def get_distance(instructions):
     total = 0
     for i in instructions:
        # Always move at least once
@@ -18,12 +19,12 @@ def get_distance():
        total += move
     return total
 
-print("Part 1:", get_distance())
+print("Part 1:", get_distance(instructions))
 
-# Sort the program into name order
-instructions = list(open("02.ex").read().rstrip())
+# Reset everything
+waypoints = deque(list('roygbv'))
+instructions = list(open("02.in").read().rstrip())
 count = Counter(instructions)
-print(count)
-d = ((count['r']) * 6) + 5 + ((count['v']-1) * 6) + 5 + ((count['b']-1) * 6) + 4 + ((count['y']-1) * 6) + 5 + ((count['o']-1) * 6)
-
-print("Part 2:", d)
+# Sort by letters which are furthest apart and do the same distance function on them. There aren't any greens in my input.
+_i = ['r'] * count['r'] + ['v'] * count['v'] + ['b'] * count['b'] + ['y'] * count['y'] + ['o'] * count['o']
+print("Part 2:", get_distance(_i))
