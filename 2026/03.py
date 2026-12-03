@@ -1,7 +1,7 @@
 from collections import Counter, deque, defaultdict
 
 # Read the input
-grid = open("03.ex").read().splitlines()
+grid = open("03.in").read().splitlines()
 
 R = len(grid)
 C = len(grid[0])
@@ -29,7 +29,7 @@ for r in range(R-1):
 
 print("Part 1:", count)
 
-count = 0
+# Add on the rotated squares
 
 for r in range(R):
     for c in range(C):
@@ -44,7 +44,7 @@ for r in range(R):
                     if grid[_r][_c] == '#':
                         rgap = _r - r
                         cgap = _c - c
-                        if r+cgap < R and c-rgap>0 and _r+cgap<R and _c-rgap>0:
+                        if r+cgap < R and c-rgap>=0 and _r+cgap<R and _c-rgap>=0:
                             # Check the row N down
                             if grid[r+cgap][c-rgap] == '#' and grid[_r+cgap][_c-rgap] == '#':
                                 # OK, found one
