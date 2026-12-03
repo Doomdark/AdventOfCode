@@ -19,7 +19,7 @@ for r in range(R-1):
                 # Found another one
                 if grid[r][_c] == '#':
                     gap = _c - c
-                    if r+gap < R and c+gap<C:
+                    if r+gap<R and c+gap<C:
                         # Check the row N down
                         if grid[r+gap][c] == '#' and grid[r+gap][c+gap] == '#':
                             # OK, found one
@@ -31,21 +31,24 @@ print("Part 1:", count)
 
 # Add on the rotated squares
 
-for r in range(R):
-    for c in range(C):
-        # Found a #
+for r in range(R-1):
+    for c in range(C-1):
+        # Found a #. This is top-left again, just like above.
         if grid[r][c] == '#':
-            # Start on the next row and column
+            # Start on the next row and column because a rotated next corner can't be on the same row.
             _r = r+1
             _c = c+1
+            # Keep going on the row and columns looking for #
             while _r < R:
                 while _c < C:
                     # Found another one
                     if grid[_r][_c] == '#':
+                        # What are the distances between the corners? All the others must match.
                         rgap = _r - r
                         cgap = _c - c
+                        # Are either of the other two corners off grid?
                         if r+cgap < R and c-rgap>=0 and _r+cgap<R and _c-rgap>=0:
-                            # Check the row N down
+                            # Are the other two corners both #?
                             if grid[r+cgap][c-rgap] == '#' and grid[_r+cgap][_c-rgap] == '#':
                                 # OK, found one
                                 count += 1
