@@ -57,6 +57,7 @@ for r in range(R-1):
                     _c += 1
                 # Next row
                 _r += 1
+                # Reset the column back to where we started
                 _c = c+1
 
 print("Part 2:", count)
