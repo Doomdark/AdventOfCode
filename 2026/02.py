@@ -28,4 +28,5 @@ waypoints = deque(list('roygbv'))
 count = Counter(instructions)
 # Sort by letters which are furthest apart and do the same distance function on them. There aren't any greens in my input.
 i = ['r'] * count['r'] + ['v'] * count['v'] + ['b'] * count['b'] + ['y'] * count['y'] + ['o'] * count['o']
+# Now run the same distance function again
 print("Part 2:", get_distance(i))
