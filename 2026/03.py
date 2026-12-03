@@ -12,8 +12,9 @@ count = 0
 
 for r in range(R-1):
     for c in range(C-1):
-        # Found a #
+        # Found a #. This is the top left corner.
         if grid[r][c] == '#':
+            # We're looking for the top right corner of the square now, on the same row.
             _c = c+1
             while _c < C:
                 # Found another one
